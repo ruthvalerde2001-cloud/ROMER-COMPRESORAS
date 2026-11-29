@@ -14,5 +14,5 @@ const priceH=p=>p.price?((p.oldPrice&&p.oldPrice>p.price?'<del>'+fm(p.oldPrice)+
 const pimg=p=>p.imgs&&p.imgs[0]?'<img src="'+esc(p.imgs[0])+'" alt="'+esc(p.name)+'" loading="lazy">':PH;
 const byId=id=>D.products.find(p=>p.id===id);
 const badge=p=>p.price&&p.oldPrice>p.price?'<span class="bg dc">-'+Math.round((1-p.price/p.oldPrice)*100)+'%</span>':(p.featured?'<span class="bg">DESTACADO</span>':'');
-const full=p=>(p.brand?p.brand+' ':'')+p.name;
+const full=p=>(p.brand&&!p.name.toLowerCase().includes(p.brand.toLowerCase())?p.brand+' ':'')+p.name;
 let cmp=[],fav=store.get('fav',[]),cart=store.get('cart',{}),st={per:24,cols:4,sort:'',page:1,min:'',max:'',q:''};

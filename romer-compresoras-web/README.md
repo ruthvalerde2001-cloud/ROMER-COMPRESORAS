@@ -1,48 +1,52 @@
 # Romer Compresoras E.I.R.L. - Sitio web
 
-Sitio estático (HTML, CSS y JavaScript). No necesita instalar nada.
+Sitio estático (HTML, CSS y JavaScript) con catálogo en línea en Supabase.
 
 ## Estructura
 
 ```
-index.html            Página principal (encabezado, pie y datos para Google)
-css/styles.css        Todos los estilos y colores
-js/config.js          Teléfono, categorías y utilidades
-js/views.js           Pantallas: inicio, catálogo, producto, comparar, cotización
-js/app.js             Eventos y arranque
-data/products.js      CATÁLOGO DE PRODUCTOS (aquí se agregan equipos)
-assets/images/        Logo, fotos de productos y de categorías
-robots.txt            Indicaciones para Google
-sitemap.xml           Mapa del sitio para Google
+index.html              Página principal
+admin.html              PANEL para subir productos (no aparece en Google ni en el menú)
+css/styles.css          Estilos y colores de la página
+css/admin.css           Estilos del panel
+js/config.js            Teléfono, categorías y utilidades
+js/api.js               Lectura del catálogo desde Supabase
+js/views.js             Pantallas: inicio, catálogo, producto, comparar, cotización
+js/app.js               Eventos y arranque
+js/admin.js             Funcionamiento del panel
+js/supabase-config.js   URL y clave pública de Supabase (se pega una sola vez)
+data/products.js        Catálogo de respaldo (se usa solo si Supabase no está conectado)
+supabase/setup.sql      Script que crea la base de datos y la carpeta de fotos
+assets/images/          Logo y fotos
+robots.txt, sitemap.xml Para Google
 ```
 
-## Cómo agregar un producto
+## Puesta en marcha de Supabase (una sola vez)
 
-1. Guarde la foto en `assets/images/products/` (mejor en .webp o .jpg, de unos 1000 px).
-2. Abra `data/products.js`, copie un bloque `{ ... }` de `products`, péguelo y cambie los datos:
-   `id` (único, sin espacios), `cat`, `name`, `brand`, `price` (número o `null` para "Consultar precio"),
-   `oldPrice` (opcional, muestra el descuento), `featured` (`true` = insignia DESTACADO), `hp`, `tank`, `psi`, `volt`, `flow`, `desc` e `imgs` (ruta de la foto).
-3. Categorías válidas: `pistones`, `tornillos`, `secadores`, `cabezales`, `tanques`, `empaquetaduras`, `motores`, `aceites`, `filtros`, `otros`.
-4. Guarde y suba el cambio a GitHub. Vercel publica solo.
+1. En supabase.com: **New project** (nombre `romer`, región South America).
+2. **SQL Editor > New query**: pegue todo el contenido de `supabase/setup.sql` y pulse **Run**.
+3. **Authentication > Users > Add user**: cree su correo y contraseña (marque "Auto Confirm User").
+4. **Authentication > Sign In / Providers**: apague "Allow new users to sign up" para que nadie más pueda crear usuarios.
+5. **Project Settings > API**: copie el **Project URL** y la clave **anon** (o "publishable").
+6. Pegue esos dos datos en `js/supabase-config.js` y suba el cambio a GitHub. Vercel publica solo.
 
-## Cómo publicar (GitHub + Vercel)
+Nunca pegue la clave `service_role` ni la `secret` en ningún archivo.
 
-1. En GitHub: **New repository** con el nombre `romer-compresoras-web`. Suba todo el contenido de esta carpeta
-   (botón **Add file > Upload files**) y confirme con **Commit changes**.
-2. En Vercel: **Add New > Project**, elija el repositorio y pulse **Deploy**.
-   No cambie ninguna configuración (es un sitio estático).
-3. Dominio: en Vercel entre a **Settings > Domains**, agregue `romercompresoras.com` y siga las instrucciones
-   para apuntar el dominio desde la empresa donde lo compró.
-4. Si el dominio final no es `www.romercompresoras.com`, cámbielo en `index.html`
-   (líneas `canonical` y `og:url`), en `robots.txt` y en `sitemap.xml`.
+## Cómo subir un producto (sin tocar código)
+
+1. Abra `https://su-dominio/admin.html` e ingrese con su correo y contraseña.
+2. Pulse **+ Agregar producto**, escriba nombre, categoría y descripción, suba las fotos y pulse **Guardar producto**.
+3. El producto aparece en el catálogo al instante. Desde el mismo panel puede editarlo o eliminarlo.
+
+## Publicar (GitHub + Vercel)
+
+Suba el contenido de esta carpeta al repositorio de GitHub. En Vercel, el proyecto debe apuntar a la carpeta
+`romer-compresoras-web` (Directorio Raíz). Cada cambio en GitHub se publica solo.
+El dominio se agrega en Vercel, en **Settings > Domains**.
+Si el dominio final no es `www.romercompresoras.com`, cámbielo en `index.html` (`canonical` y `og:url`),
+`robots.txt` y `sitemap.xml`.
 
 ## Para aparecer en Google
 
-- Cree el perfil gratis en **Google Business Profile** con la dirección y los teléfonos.
-- Registre el sitio en **Google Search Console** y envíe `sitemap.xml`.
-- Ponga el enlace del sitio en Facebook e Instagram.
-
-## Datos de contacto
-
-Los teléfonos, el correo y las redes están en `index.html` y `js/views.js` (buscar `998982216`, `969352073`
-y `ventas@romernegociaciones.com`).
+Perfil gratis en **Google Business Profile**, registro del sitio en **Google Search Console** (enviar `sitemap.xml`)
+y el enlace de la página en Facebook e Instagram.

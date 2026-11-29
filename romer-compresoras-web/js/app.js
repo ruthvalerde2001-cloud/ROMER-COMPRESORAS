@@ -31,7 +31,13 @@ document.addEventListener('submit',e=>{
 $('#sf').addEventListener('submit',e=>{e.preventDefault();st.q=$('#sq').value.trim();st.page=1;if(location.hash==='#catalogo')render();else location.hash='catalogo'});
 $('#mb').onclick=()=>document.body.classList.toggle('mo');
 $('#lpm').innerHTML=GR.map(g=>'<h4>'+g[0]+'</h4>'+g[1].map(k=>'<a href="#'+k+'">'+CAT[k].n+'</a>').join('')).join('')+'<a href="#servicios">Servicio técnico</a>';
-const mi=D.products.find(p=>p.imgs&&p.imgs[0]);if(mi)$('#mmi').src=mi.imgs[0];else $('#mmi').hidden=true;
+function menuImg(){const mi=D.products.find(p=>p.imgs&&p.imgs[0]);if(mi){$('#mmi').src=mi.imgs[0];$('#mmi').hidden=false}else $('#mmi').hidden=true}
 if(!store.get('ck',false)){$('#ck').classList.add('on');document.body.style.setProperty('--ckh',$('#ck').offsetHeight+'px')}
 $('#cka').onclick=()=>{store.set('ck',true);$('#ck').classList.remove('on');document.body.style.setProperty('--ckh','0px')};
-render();
+
+/* Arranque: si Supabase está configurado se usa el catálogo en línea; si no, el archivo data/products.js */
+async function boot(){
+ if(sbOn()){try{D.products=await loadProducts()}catch(e){console.warn('Se usa el catálogo local',e)}}
+ menuImg();render();
+}
+boot();
