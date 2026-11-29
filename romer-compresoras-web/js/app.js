@@ -24,13 +24,13 @@ document.addEventListener('change',e=>{if(e.target.id==='so')keep(()=>{st.sort=e
 document.addEventListener('submit',e=>{
  const f=e.target,d=new FormData(f);
 
- if(f.classList.contains('qform')){e.preventDefault();const via=e.submitter&&e.submitter.dataset.via,pr=f.dataset.prod;const body=(pr?'Producto: '+pr+'\n':'')+(d.get('s')?'Interés: '+d.get('s')+'\n':'')+'Nombre: '+d.get('n')+'\nEmpresa: '+(d.get('e')||'-')+'\nCorreo: '+(d.get('c')||'-')+'\nTeléfono: '+d.get('t')+'\nMensaje: '+(d.get('m')||'-');if(via==='mail')window.open('https://outlook.office.com/mail/deeplink/compose?to=ventas@romernegociaciones.com&subject='+encodeURIComponent('Solicitud de cotización'+(pr?' - '+pr:''))+'&body='+encodeURIComponent(body),'_blank');else window.open(wa('Hola, quiero una cotización.\n'+body),'_blank')}
+ if(f.classList.contains('qform')){e.preventDefault();const via=e.submitter&&e.submitter.dataset.via,pr=f.dataset.prod;const body=(pr?'Producto: '+pr+'\n':'')+(d.get('s')?'Interés: '+d.get('s')+'\n':'')+'Nombre: '+d.get('n')+'\nEmpresa: '+(d.get('e')||'-')+'\nCorreo: '+(d.get('c')||'-')+'\nTeléfono: '+d.get('t')+'\nMensaje: '+(d.get('m')||'-');if(via==='mail')window.open('https://outlook.office.com/mail/deeplink/compose?to=ventas@romercompresoras.com&subject='+encodeURIComponent('Solicitud de cotización'+(pr?' - '+pr:''))+'&body='+encodeURIComponent(body),'_blank');else window.open(wa('Hola, quiero una cotización.\n'+body),'_blank')}
  if(f.id==='pf'){e.preventDefault();st.min=d.get('min');st.max=d.get('max');st.page=1;render()}
  if(f.id==='cf'){e.preventDefault();const l=Object.keys(cart).filter(byId).map(i=>'- '+cart[i]+' x '+full(byId(i))).join('\n');window.open(wa('Hola, soy '+d.get('n')+' (tel. '+d.get('t')+'). Quiero cotizar:\n'+l),'_blank')}
 });
 $('#sf').addEventListener('submit',e=>{e.preventDefault();st.q=$('#sq').value.trim();st.page=1;if(location.hash==='#catalogo')render();else location.hash='catalogo'});
 $('#mb').onclick=()=>document.body.classList.toggle('mo');
-$('#lpm').innerHTML=GR.map(g=>'<h4>'+g[0]+'</h4>'+g[1].map(k=>'<a href="#'+k+'">'+CAT[k].n+'</a>').join('')).join('')+'<a href="#servicios">Servicio técnico</a>';
+$('#lpm').innerHTML=GR.map(g=>'<h4>'+g[0]+'</h4>'+g[1].map(k=>'<a href="#'+k+'">'+CAT[k].n+'</a>').join('')).join('')+'<h4>Servicio técnico</h4><a href="#servicios">Mantenimiento preventivo y correctivo</a><a href="#contacto">Solicitar servicio técnico</a>';
 function menuImg(){const mi=D.products.find(p=>p.imgs&&p.imgs[0]);if(mi){$('#mmi').src=mi.imgs[0];$('#mmi').hidden=false}else $('#mmi').hidden=true}
 if(!store.get('ck',false)){$('#ck').classList.add('on');document.body.style.setProperty('--ckh',$('#ck').offsetHeight+'px')}
 $('#cka').onclick=()=>{store.set('ck',true);$('#ck').classList.remove('on');document.body.style.setProperty('--ckh','0px')};
