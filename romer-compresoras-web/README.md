@@ -50,3 +50,9 @@ Si el dominio final no es `www.romercompresoras.com`, cámbielo en `index.html` 
 
 Perfil gratis en **Google Business Profile**, registro del sitio en **Google Search Console** (enviar `sitemap.xml`)
 y el enlace de la página en Facebook e Instagram.
+
+## Medidas, materiales y códigos
+
+1. **Una sola vez:** en Supabase > SQL Editor pegue `supabase/actualizar-variantes.sql` y pulse **Run**.
+2. En el panel, edite un producto: escriba medidas y materiales, pulse **Crear combinaciones**, revise códigos y guarde.
+3. Las cotizaciones llegan a ventas@romercompresoras.com mediante FormSubmit (confirmar el correo de activación la primera vez).
